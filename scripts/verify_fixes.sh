@@ -36,7 +36,7 @@ check "GET /api/notes/3 as alice returns 403" "$status" "403"
 
 echo "== VULN-01: SQLi UNION payload against /api/search on the fixed build =="
 resp=$(curl -s -b /tmp/vapt_fixed_cookies.txt -G "$FIXED_URL/api/search" \
-  --data-urlencode "q=%' UNION SELECT id,password_hash,username FROM users-- ")
+  --data-urlencode "q=%' UNION SELECT id,password,username FROM users-- ")
 check "search response is an empty array" "$resp" "[]"
 
 echo "== VULN-02: stored XSS payload is escaped on render on the fixed build =="
